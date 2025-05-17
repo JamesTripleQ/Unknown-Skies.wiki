@@ -70,9 +70,9 @@ Finally, after every planet and star has been checked, the system will be marked
 
 ## Skip Tags/MemKeys
 As mentioned, there are two tags and two memKeys (that can be used interchangeably) to avoid certain planets from being affected by `fixSystem()`:
-- `US_skipSystem`/`$US_skipSystem` will prevent a system from being checked altogether. This is useful for a fully manually created system but should not be used if your system has random planets (e. g. if `addOrbitingEntities()` is used).
+- `US_skipSystem`/`$US_skipSystem` will prevent a system from being checked altogether. This is useful for a fully manually created system but should not be used if your system has random planets (e. g. if `addOrbitingEntities()` is used),
 
-- `US_skipPlanet`/`$US_skipPlanet` will prevent an individual planet or star from being checked. This is useful to prevent any of the above mentioned planet tweaks (e. g. generating/overriding organics on `US_purple`). Note that, due to `US_waterHycean`'s unique generation system, it is strongly advised to not apply this tag/memKey to such planet unless all of its conditions are manually generated.
+- `US_skipPlanet`/`$US_skipPlanet` will prevent an individual planet or star from being checked. This is useful to prevent any of the above mentioned planet tweaks (e. g. generating/overriding organics on `US_purple`). Note that, due to `US_waterHycean`'s unique generation system, it is strongly advised to not apply this tag/memKey to such planet unless all of its conditions are manually generated;
 
 ## Star Variant MemKey
 If you want to easily swap a star to an Unknown Skies variant you can use the `$US_starVariant` memKey. It stores an integer value and works as follow:
