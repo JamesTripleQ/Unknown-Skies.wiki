@@ -43,13 +43,13 @@ If your mod adds custom planet types you might want to add them to the pools of 
 - These lists only affect procgen planets. If your planet is always manually placed (e. g. a faction homeworld) then you don't need to worry about this,
 - A planet should only ever be in at most one of these lists to avoid problems (with the exception of `crystal_types` which does allow for planets to be present in other lists as well);
 
-# The System Fixer, Tags and MemKeys
-On a new game, Unknown Skies will iterate through all non procgen systems using the `fixSystem(StarSystemAPI system, boolean removeHyceanRuins, boolean removeFloatingContinent)` method (with `removeHyceanRuins` and `removeFloatingContinent` set to `true`). It's important to understand how this method works to understand how and when to use the appropriate tags/memKeys.
+# The System Fixer and MemKeys
+On a new game, Unknown Skies will iterate through all non procgen systems using the `fixSystem(StarSystemAPI system, boolean removeHyceanRuins, boolean removeFloatingContinent)` method (with `removeHyceanRuins` and `removeFloatingContinent` set to `true`). It's important to understand how this method works to understand how and when to use the appropriate memKeys.
 
 ## The `fixSystem()` loop
-Firstly the system is checked for either the `US_skipSystem` tag or the `$US_skipSystem` memKey and is skipped entirely if either one is present. Otherwise every planet and star in the system is checked individually.
+Firstly the system is checked for the `$US_skipSystem` memKey and is skipped entirely if it's set. Otherwise every planet and star in the system is checked individually.
 
-Each planet/star is checked for the `US_skipPlanet` tag or the `$US_skipPlanet` memKey and is skipped entirely if either one is present.
+Each planet/star is checked for the `$US_skipPlanet` memKey and is skipped entirely if set.
 
 For stars, the `$US_starVariant` memKey is checked and changes are made accordingly (below is a reference to each effect).
 
@@ -66,13 +66,13 @@ Note that these effects **WILL OVERRIDE EXISTING CONDITIONS** if present (for in
 
 If a planet has `US_floating` then, depending on `removeFloatingContinent` (`true` by default), it will either have its condition removed or the appropriate ruins will generate.
 
-Finally, after every planet and star has been checked, the system will be marked with the `US_skipSystem` tag to avoid being run through again (this practically only affects cases where `fixSystem()` is called manually by other mods).
+Finally, after every planet and star has been checked, the system will have the `$US_skipSystem` memKey set to `true` to avoid being run through again (this practically only affects cases where `fixSystem()` is called manually by other mods).
 
-## Skip Tags/MemKeys
-As mentioned, there are two tags and two memKeys (that can be used interchangeably) to avoid certain planets from being affected by `fixSystem()`:
-- `US_skipSystem`/`$US_skipSystem` will prevent a system from being checked altogether. This is useful for a fully manually created system but should not be used if your system has random planets (e. g. if `addOrbitingEntities()` is used),
+## Skip MemKeys
+As mentioned, there are two memKeys to avoid certain planets from being affected by `fixSystem()`:
+- `$US_skipSystem` will prevent a system from being checked altogether. This is useful for a fully manually created system but should not be used if your system has random planets (e. g. if `addOrbitingEntities()` is used),
 
-- `US_skipPlanet`/`$US_skipPlanet` will prevent an individual planet or star from being checked. This is useful to prevent any of the above mentioned planet tweaks (e. g. generating/overriding organics on `US_purple`). Note that, due to `US_waterHycean`'s unique generation system, it is strongly advised to not apply this tag/memKey to such planet unless all of its conditions are manually generated;
+- `$US_skipPlanet` will prevent an individual planet or star from being checked. This is useful to prevent any of the above mentioned planet tweaks (e. g. generating/overriding organics on `US_purple`). Note that, due to `US_waterHycean`'s unique generation system, it is strongly advised to not apply this memKey to such planet unless all of its conditions are manually generated;
 
 ## Star Variant MemKey
 If you want to easily swap a star to an Unknown Skies variant you can use the `$US_starVariant` memKey. It stores an integer value and works as follow:
